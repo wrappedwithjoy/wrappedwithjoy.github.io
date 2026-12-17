@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wrapped With Joy: order cream liqueur</title>
+  <meta name="description" content="Cream liqueur in Double Chocolate, Speculoos and Classic. Choose your bottles and send your order on WhatsApp.">
+  <meta name="theme-color" content="#E5CCAE">
+  <meta property="og:title" content="Wrapped With Joy cream liqueur">
+  <meta property="og:description" content="Double Chocolate, Speculoos and Classic. Choose your bottles and send your order on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wrappedwithjoy.github.io/">
+  <meta property="og:image" content="https://wrappedwithjoy.github.io/assets/share.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/Cormorant-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#bottles">Skip to the bottles</a>
+
+  <header class="hero">
+    <div class="hero-top">
+      <p class="brand">
+        <span class="scroll" aria-hidden="true"></span>
+        <span class="brand-name">Wrapped With Joy</span>
+        <span class="brand-kind">Cream Liqueur</span>
+      </p>
+      <h1>A little joy in every pour</h1>
+      <p class="hero-line">Fresh cream and Irish whiskey, in three flavours.</p>
+    </div>
+    <a class="button button-dark hero-button" href="#bottles">Choose your bottles</a>
+    <svg class="hero-scene" viewBox="0 0 340 300" role="group" aria-label="The three flavours: Double Chocolate, Classic and Speculoos">
+      <defs>
+        <filter id="wwj-lift" x="-40%" y="-20%" width="180%" height="150%">
+          <feDropShadow dx="0" dy="2.4" stdDeviation="2.6" flood-color="#40241A" flood-opacity=".34"/>
+        </filter>
+      </defs>
+      <a href="#flavour-double-chocolate" aria-label="Double Chocolate">
+        <g transform="translate(15.8 39.5) scale(2.6)">
+          <rect width="34" height="85" fill="#3F1D4A" filter="url(#wwj-lift)"/>
+          <image href="assets/scroll-pale.svg" x="10.6" y="11" width="12.8" height="19.4"/>
+          <path d="M11.5 40.2H15.4M18.6 40.2H22.5" stroke="#E6CB86" stroke-width=".3"/>
+          <path d="M17 39.3l.9.9-.9.9-.9-.9z" fill="#E6CB86"/>
+          <g fill="#F6EFE6" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-weight="600"><text x="17" y="53.6" font-size="5.5">Double</text><text x="17" y="59.6" font-size="5.5">Chocolate</text></g>
+          <text x="17" y="75.6" font-size="3.1" fill="#F6EFE6" fill-opacity=".86" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-style="italic" font-weight="500">Cream Liqueur</text>
+        </g>
+      </a>
+      <a href="#flavour-classic" aria-label="Classic">
+        <g transform="translate(119.0 22.5) scale(3.0)">
+          <rect width="34" height="85" fill="#7E1A1C" filter="url(#wwj-lift)"/>
+          <image href="assets/scroll-pale.svg" x="10.6" y="11" width="12.8" height="19.4"/>
+          <path d="M11.5 40.2H15.4M18.6 40.2H22.5" stroke="#E6CB86" stroke-width=".3"/>
+          <path d="M17 39.3l.9.9-.9.9-.9-.9z" fill="#E6CB86"/>
+          <g fill="#F6EFE6" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-weight="600"><text x="17" y="57.2" font-size="6.6">Classic</text></g>
+          <text x="17" y="75.6" font-size="3.1" fill="#F6EFE6" fill-opacity=".86" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-style="italic" font-weight="500">Cream Liqueur</text>
+        </g>
+      </a>
+      <a href="#flavour-speculoos" aria-label="Speculoos">
+        <g transform="translate(235.8 39.5) scale(2.6)">
+          <rect width="34" height="85" fill="#84431A" filter="url(#wwj-lift)"/>
+          <image href="assets/scroll-pale.svg" x="10.6" y="11" width="12.8" height="19.4"/>
+          <path d="M11.5 40.2H15.4M18.6 40.2H22.5" stroke="#E6CB86" stroke-width=".3"/>
+          <path d="M17 39.3l.9.9-.9.9-.9-.9z" fill="#E6CB86"/>
+          <g fill="#F6EFE6" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-weight="600"><text x="17" y="57.2" font-size="5.9">Speculoos</text></g>
+          <text x="17" y="75.6" font-size="3.1" fill="#F6EFE6" fill-opacity=".86" text-anchor="middle" font-family="Cormorant, Georgia, serif" font-style="italic" font-weight="500">Cream Liqueur</text>
+        </g>
+      </a>
+    </svg>
+  </header>
+
+  <main>
+    <section class="bottles" id="bottles" aria-labelledby="bottles-title">
+      <div class="section-head">
+        <h2 id="bottles-title">Choose your bottles</h2>
+        <p>Every flavour comes in two sizes: 500 ml for $17 and 1 L for $34.</p>
+      </div>
+      <div class="flavours" id="flavours"></div>
+    </section>
+
+    <section class="order" id="order" aria-labelledby="order-title">
+      <div class="order-card">
+        <h2 id="order-title">Your order</h2>
+
+        <p class="order-empty" id="order-empty">No bottles yet. <a href="#bottles">Choose your bottles</a> and they will appear here.</p>
+        <ul class="order-lines" id="order-lines" hidden></ul>
+        <p class="order-total" id="order-total-row" hidden><span>Total</span> <strong id="order-total">$0</strong></p>
+        <p class="error" id="cart-error" role="alert" hidden></p>
+
+        <form id="order-form" novalidate>
+          <div class="field-pair">
+            <div class="field">
+              <label for="first-name">First name</label>
+              <input id="first-name" name="firstName" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" required aria-describedby="first-name-error">
+              <p class="error" id="first-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="last-name">Last name</label>
+              <input id="last-name" name="lastName" type="text" autocomplete="family-name" autocapitalize="words" maxlength="60" required aria-describedby="last-name-error">
+              <p class="error" id="last-name-error" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="note">Note <span class="optional">(optional)</span></label>
+            <textarea id="note" name="note" rows="3" maxlength="300" aria-describedby="note-help"></textarea>
+            <p class="help" id="note-help">Anything we should know, such as a gift message. <span id="note-count">300</span> characters left.</p>
+          </div>
+
+          <button class="button button-send" type="submit">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            Send order on WhatsApp
+          </button>
+          <p class="help send-help" id="send-help">WhatsApp opens with your order already written. Press send there, and we will reply to confirm it.</p>
+          <p class="sent" id="sent" role="status" hidden>
+            WhatsApp opened with your order. Press send there to finish, and we will reply to confirm it.
+            <a id="sent-link" href="#" target="_blank" rel="noopener">Open WhatsApp again</a>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="scroll" aria-hidden="true"></span>
+    <p>Cream liqueur, 18% alcohol by volume. Contains milk. For adults aged 18 and over.</p>
+    <p>Keep refrigerated and shake before serving.</p>
+    <p>Produced with care in Lebanon. Find us on Instagram at <a href="https://instagram.com/wrappedwithjoy.lb" rel="noopener">@wrappedwithjoy.lb</a></p>
+  </footer>
+
+  <div class="bar" id="bar" inert>
+    <p class="bar-text"><span id="bar-count">0 bottles</span> <strong id="bar-total">$0</strong></p>
+    <a class="button button-light" href="#order">Review order</a>
+  </div>
+
+  <noscript>
+    <p class="noscript">To order, message us on WhatsApp at <a href="https://wa.me/96170521978">+961 70 521 978</a>.</p>
+  </noscript>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
