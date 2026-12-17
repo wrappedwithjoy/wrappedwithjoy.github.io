@@ -72,21 +72,23 @@
     <section class="bottles" id="bottles" aria-labelledby="bottles-title">
       <div class="section-head">
         <h2 id="bottles-title">Choose your bottles</h2>
-        <p>Every flavour comes in two sizes: 500 ml for $17 and 1 L for $34.</p>
+        <p>Three flavours made with fresh cream and Irish whiskey, each in two sizes.</p>
       </div>
       <div class="flavours" id="flavours"></div>
     </section>
 
     <section class="order" id="order" aria-labelledby="order-title">
       <div class="order-card">
-        <h2 id="order-title">Your order</h2>
-
-        <p class="order-empty" id="order-empty">No bottles yet. <a href="#bottles">Choose your bottles</a> and they will appear here.</p>
-        <ul class="order-lines" id="order-lines" hidden></ul>
-        <p class="order-total" id="order-total-row" hidden><span>Total</span> <strong id="order-total">$0</strong></p>
-        <p class="error" id="cart-error" role="alert" hidden></p>
+        <div class="summary">
+          <h2 id="order-title">Your order</h2>
+          <p class="order-empty" id="order-empty">No bottles yet. <a href="#bottles">Choose your bottles</a> and they will appear here.</p>
+          <ul class="order-lines" id="order-lines" hidden></ul>
+          <p class="order-total" id="order-total-row" hidden><span>Total</span> <strong id="order-total">$0</strong></p>
+          <p class="error" id="cart-error" role="alert" hidden></p>
+        </div>
 
         <form id="order-form" novalidate>
+          <h3 class="form-title">Your details</h3>
           <div class="field-pair">
             <div class="field">
               <label for="first-name">First name</label>
@@ -100,16 +102,22 @@
             </div>
           </div>
           <div class="field">
-            <label for="note">Note <span class="optional">(optional)</span></label>
-            <textarea id="note" name="note" rows="3" maxlength="300" aria-describedby="note-help"></textarea>
-            <p class="help" id="note-help">Anything we should know, such as a gift message. <span id="note-count">300</span> characters left.</p>
+            <label for="location">Where should we bring your bottles?</label>
+            <input id="location" name="location" type="text" autocomplete="address-level2" autocapitalize="words" maxlength="120" required aria-describedby="location-help location-error">
+            <p class="error" id="location-error" hidden></p>
+            <p class="help" id="location-help">Your town or area is enough. We will contact you for the exact location.</p>
+          </div>
+          <div class="field">
+            <label for="message">Additional message <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" rows="4" maxlength="500" aria-describedby="message-help"></textarea>
+            <p class="help" id="message-help">Tell us anything else: a gift message, a good time to reach you, or a question. <span id="message-count">500</span> characters left.</p>
           </div>
 
           <button class="button button-send" type="submit">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
             Send order on WhatsApp
           </button>
-          <p class="help send-help" id="send-help">WhatsApp opens with your order already written. Press send there, and we will reply to confirm it.</p>
+          <p class="help send-help" id="send-help">WhatsApp opens with your order already written. Press send there, and we will reply to confirm it and arrange the delivery.</p>
           <p class="sent" id="sent" role="status" hidden>
             WhatsApp opened with your order. Press send there to finish, and we will reply to confirm it.
             <a id="sent-link" href="#" target="_blank" rel="noopener">Open WhatsApp again</a>

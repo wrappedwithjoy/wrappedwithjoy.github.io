@@ -3,7 +3,7 @@
 
 export const WHATSAPP_NUMBER = '96170521978';
 export const MAX_QTY = 20;
-export const NOTE_MAX = 300;
+export const MESSAGE_MAX = 500;
 
 export const PRODUCTS = [
   { id: 'double-chocolate', name: 'Double Chocolate' },
@@ -41,21 +41,23 @@ export const bottleCount = (cart) => orderLines(cart).reduce((sum, l) => sum + l
 
 const clean = (text) => String(text ?? '').trim();
 
-export function validate({ cart, firstName, lastName }) {
+export function validate({ cart, firstName, lastName, location }) {
   const errors = {};
   if (bottleCount(cart) === 0) errors.cart = 'Add at least one bottle.';
   if (!clean(firstName)) errors.firstName = 'Enter your first name.';
   if (!clean(lastName)) errors.lastName = 'Enter your last name.';
+  if (!clean(location)) errors.location = 'Enter your town or area.';
   return errors;
 }
 
-export function buildMessage({ cart, firstName, lastName, note }) {
+export function buildMessage({ cart, firstName, lastName, location, message }) {
   const rows = ["Hello Wrapped With Joy! I'd like to order:"];
   for (const l of orderLines(cart)) rows.push(`• ${l.qty} × ${l.name} ${l.size} ($${l.subtotal})`);
   rows.push(`Total: $${orderTotal(cart)}`);
   rows.push(`Name: ${clean(firstName)} ${clean(lastName)}`);
-  const noteText = clean(note).slice(0, NOTE_MAX);
-  if (noteText) rows.push(`Note: ${noteText}`);
+  rows.push(`Location: ${clean(location).replace(/\s+/g, ' ')}`);
+  const extra = clean(message).slice(0, MESSAGE_MAX);
+  if (extra) rows.push(`Message: ${extra}`);
   return rows.join('\n');
 }
 

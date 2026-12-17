@@ -41,18 +41,19 @@ test('unknown keys and bad quantities are ignored', () => {
 });
 
 test('validate asks for a bottle and both names', () => {
-  assert.deepEqual(validate({ cart: {}, firstName: '', lastName: '  ' }), {
+  assert.deepEqual(validate({ cart: {}, firstName: '', lastName: '  ', location: ' ' }), {
     cart: 'Add at least one bottle.',
     firstName: 'Enter your first name.',
     lastName: 'Enter your last name.',
+    location: 'Enter your town or area.',
   });
-  assert.deepEqual(validate({ cart: { 'classic-500': 1 }, firstName: 'Maya', lastName: 'Haddad' }), {});
+  assert.deepEqual(validate({ cart: { 'classic-500': 1 }, firstName: 'Maya', lastName: 'Haddad', location: 'Jounieh' }), {});
 });
 
 test('message is written the agreed way', () => {
   const msg = buildMessage({
     cart: { 'speculoos-500': 2, 'classic-1000': 1 },
-    firstName: ' Maya ', lastName: 'Haddad', note: "  It's a gift  ",
+    firstName: ' Maya ', lastName: 'Haddad', location: ' Jounieh,\n near the port ', message: "  It's a gift  ",
   });
   assert.equal(msg, [
     "Hello Wrapped With Joy! I'd like to order:",
@@ -60,23 +61,25 @@ test('message is written the agreed way', () => {
     '• 1 × Classic 1 L ($34)',
     'Total: $68',
     'Name: Maya Haddad',
-    "Note: It's a gift",
+    'Location: Jounieh, near the port',
+    "Message: It's a gift",
   ].join('\n'));
 });
 
-test('no note line when the note is empty; long notes are cut at 300', () => {
-  const base = { cart: { 'classic-500': 1 }, firstName: 'A', lastName: 'B' };
-  assert.ok(!buildMessage({ ...base, note: '   ' }).includes('Note:'));
-  assert.ok(!buildMessage(base).includes('Note:'));
-  const long = buildMessage({ ...base, note: 'x'.repeat(500) });
-  assert.equal(long.split('Note: ')[1].length, 300);
+test('no message line when it is empty; long messages are cut at 500', () => {
+  const base = { cart: { 'classic-500': 1 }, firstName: 'A', lastName: 'B', location: 'C' };
+  assert.ok(!buildMessage({ ...base, message: '   ' }).includes('Message:'));
+  assert.ok(!buildMessage(base).includes('Message:'));
+  const long = buildMessage({ ...base, message: 'x'.repeat(700) });
+  assert.equal(long.split('Message: ')[1].length, 500);
 });
 
 test('WhatsApp link carries Arabic, emoji, symbols and line breaks intact', () => {
   const msg = buildMessage({
     cart: { 'double-chocolate-500': 1 },
     firstName: 'مايا', lastName: "O'Neil & Co #1 +2",
-    note: 'Line one\nLine two 🎁',
+    location: 'الأشرفية، بيروت',
+    message: 'Line one\nLine two 🎁',
   });
   const url = whatsappUrl(msg);
   assert.ok(url.startsWith('https://wa.me/96170521978?text='));
